@@ -129,6 +129,11 @@ export default function SettingsPage(_: PageProps) {
               <Input type="password" className="pl-9" value={form.ahrefsApiKey} onChange={(e) => set('ahrefsApiKey', e.target.value)} />
             </div>
           </Field>
+          <div className="mt-3">
+            <Button variant="primary" icon={<Save className="size-4" />} loading={busy === 'save'} disabled={!form.ahrefsApiKey.trim()} onClick={save}>
+              Save Ahrefs key
+            </Button>
+          </div>
         </Card>
 
         <Card className="p-6">

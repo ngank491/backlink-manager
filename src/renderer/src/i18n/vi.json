@@ -404,5 +404,6 @@
  "Paste an API key from Google AI Studio. Gemini Flash has a free tier; paid use is billed by Google.": "Dán API key lấy từ Google AI Studio. Gemini Flash có gói miễn phí; dùng trả phí sẽ do Google tính tiền.",
  "Google API key": "Google API key",
  "Get a Google AI Studio key": "Lấy key Google AI Studio",
- "Add your Google AI Studio API key first.": "Hãy thêm API key Google AI Studio trước."
+ "Add your Google AI Studio API key first.": "Hãy thêm API key Google AI Studio trước.",
+ "Save Ahrefs key": "Lưu key Ahrefs"
 }
