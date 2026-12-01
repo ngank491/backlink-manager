@@ -121,7 +121,8 @@ export const splitList = (s: string) =>
     .filter(Boolean)
 
 /** URL for a local image file (served by the main process). */
-export const localImage = (path: string) => `bb-file://img?p=${encodeURIComponent(path)}`
+export const localImage = (path: string) =>
+  window.__BB_WEB__ ? `/files?p=${encodeURIComponent(path)}` : `bb-file://img?p=${encodeURIComponent(path)}`
 
 /** Ask pages to reload their data (fired after background changes such as an auto-detected post). */
 export const REFRESH_EVENT = 'bb:refresh'

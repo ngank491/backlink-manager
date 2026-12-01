@@ -16,7 +16,7 @@ function dataUri(path: string): string | null {
   return `data:${mime};base64,${readFileSync(path).toString('base64')}`
 }
 
-const slug = (s: string) =>
+export const slug = (s: string) =>
   s
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -26,7 +26,7 @@ const slug = (s: string) =>
     .replace(/^-|-$/g, '')
     .slice(0, 80) || 'content'
 
-function buildDocument(content: Content, project: Project, bodyHtml: string, includeImages: boolean): string {
+export function buildDocument(content: Content, project: Project, bodyHtml: string, includeImages: boolean): string {
   const logo = project.logoPath ? dataUri(project.logoPath) : null
   const shots = includeImages ? project.images.map(dataUri).filter((x): x is string => !!x) : []
   const link = content.linkUrl || (project.domain ? `https://${project.domain}` : '')

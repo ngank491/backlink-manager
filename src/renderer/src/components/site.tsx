@@ -35,7 +35,7 @@ export function SiteIcon({ url, name, size = 'md' }: { url: string; name: string
   }
   return (
     <span className={`flex shrink-0 items-center justify-center border border-gray-200 bg-white ${box}`}>
-      <img src={`bb-favicon://icon?d=${encodeURIComponent(domain)}`} alt="" className={img} loading="lazy" onError={() => setFailed(true)} />
+      <img src={window.__BB_WEB__ ? `/favicon-proxy?d=${encodeURIComponent(domain)}` : `bb-favicon://icon?d=${encodeURIComponent(domain)}`} alt="" className={img} loading="lazy" onError={() => setFailed(true)} />
     </span>
   )
 }

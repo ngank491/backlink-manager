@@ -20,7 +20,9 @@
     "test": "esbuild scripts/test-postDetect.ts --bundle --platform=node --outfile=out/test/postDetect.cjs --log-level=warning && node out/test/postDetect.cjs && esbuild scripts/test-catalog.ts --bundle --platform=node --alias:@shared=./src/shared --outfile=out/test/catalog.cjs --log-level=warning && node out/test/catalog.cjs",
     "build:win": "electron-vite build && electron-builder --win --x64 --publish never",
     "build:mac": "electron-vite build && electron-builder --mac --publish never",
-    "build:linux": "electron-vite build && electron-builder --linux --publish never"
+    "build:linux": "electron-vite build && electron-builder --linux --publish never",
+    "build:web": "vite build -c vite.web.config.ts && node scripts/build-server.mjs && node scripts/web-postbuild.mjs",
+    "start:web": "node out/server/index.cjs"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
