@@ -124,7 +124,7 @@ export default function AiSetup({ settings, onSaved, compact }: { settings: Sett
                 <Input type="password" className="pl-9" value={googleKey} onChange={(e) => setGoogleKey(e.target.value)} placeholder="AIza..." />
               </div>
             </Field>
-            <Field label="Models" hint="Separated by | (first is primary)"><Input value={googleModel} onChange={(e) => setGoogleModel(e.target.value)} placeholder="gemini-2.5-flash" /></Field>
+            <Field label="Models" hint="Separated by | (first is primary)"><Input value={googleModel} onChange={(e) => setGoogleModel(e.target.value)} placeholder="gemini-3.8-flash" /></Field>
           </div>
           <div className="text-xs text-gray-500">
             <button type="button" className="inline-flex items-center gap-1 font-medium text-gray-900 underline underline-offset-2" onClick={() => invoke('shell:openExternal', GOOGLE_KEY_URL)}>
