@@ -57,7 +57,7 @@ export default function SettingsPage(_: PageProps) {
         <Card className="p-6">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2 font-semibold text-gray-900"><Bot className="size-4" />AI writing</div>
-            {s && <Badge tone={(s.aiProvider === 'wriai' ? s.wriaiKeySet : s.aiApiKeySet) ? 'green' : 'red'}>{s.aiProvider === 'wriai' ? 'Wriai API' : 'OpenAI-compatible'}</Badge>}
+            {s && <Badge tone={(s.aiProvider === 'wriai' ? s.wriaiKeySet : s.aiProvider === 'google' ? s.googleKeySet : s.aiApiKeySet) ? 'green' : 'red'}>{s.aiProvider === 'wriai' ? 'Wriai API' : s.aiProvider === 'google' ? 'Google Gemini' : 'OpenAI-compatible'}</Badge>}
           </div>
           {s && <AiSetup settings={s} onSaved={settings.setData} />}
         </Card>

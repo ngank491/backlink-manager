@@ -232,7 +232,7 @@ export function registerIpc(getWindow: () => BrowserWindow | null) {
     try {
       const gws = aiGateways()
       if (!gws.length) {
-        return { ok: false, message: aiProvider() === 'wriai' ? 'Add your Wriai API key first.' : 'No OpenAI-compatible key configured.' }
+        return { ok: false, message: aiProvider() === 'wriai' ? 'Add your Wriai API key first.' : aiProvider() === 'google' ? 'Add your Google AI Studio API key first.' : 'No OpenAI-compatible key configured.' }
       }
       const r = await chat(gws, { system: 'Reply with the single word OK.', user: 'ping', maxTokens: 200, timeoutMs: 60000 })
       const left = r.credits?.remaining

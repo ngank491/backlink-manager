@@ -5,6 +5,7 @@ import { Dropdown } from './components/ui'
 import SetupGuide from './components/SetupGuide'
 import UpdateNotice, { useUpdateStatus } from './components/UpdateNotice'
 import { APP_BY, APP_NAME, LogoMark } from './components/Logo'
+import { getLang, setLang } from './i18n'
 import Dashboard from './pages/Dashboard'
 import Projects from './pages/Projects'
 import Catalog from './pages/Catalog'
@@ -137,6 +138,17 @@ ${e.url}`, {
             <Compass className="size-4" />
             Setup guide
           </button>
+          <div className="mt-1 flex items-center gap-1 px-3 text-xs" data-no-i18n>
+            {(['vi', 'en'] as const).map((l) => (
+              <button
+                key={l}
+                onClick={() => l !== getLang() && setLang(l)}
+                className={`rounded-md px-2 py-1 ${getLang() === l ? 'bg-gray-900 text-white' : 'text-gray-500 hover:bg-gray-100'}`}
+              >
+                {l === 'vi' ? 'Tiếng Việt' : 'English'}
+              </button>
+            ))}
+          </div>
         </div>
       </aside>
       {guideOpen && (

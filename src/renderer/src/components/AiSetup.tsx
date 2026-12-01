@@ -1,13 +1,14 @@
 // AI provider picker shared by Settings and the first-run setup:
 //   Wriai API (default, billed in Wriai credits) or any OpenAI-compatible endpoint.
 import { useEffect, useState } from 'react'
-import { Check, ExternalLink, KeyRound, Sparkles, Wrench } from 'lucide-react'
+import { Check, ExternalLink, Gem, KeyRound, Sparkles, Wrench } from 'lucide-react'
 import type { AiProvider, Settings } from '@shared/types'
 import { invoke, useAction, useToast } from '../lib'
 import { Badge, Button, Field, Input } from './ui'
 
 export const WRIAI_KEY_URL = 'https://wriai.com/dashboard/api-docs'
 export const WRIAI_SIGNUP_URL = 'https://wriai.com/register'
+export const GOOGLE_KEY_URL = 'https://aistudio.google.com/apikey'
 
 function ProviderCard({ active, onClick, icon, title, badge, children }: { active: boolean; onClick: () => void; icon: React.ReactNode; title: string; badge?: string; children: React.ReactNode }) {
   return (
@@ -35,6 +36,8 @@ export default function AiSetup({ settings, onSaved, compact }: { settings: Sett
   const [endpoint, setEndpoint] = useState(settings.aiEndpoint)
   const [model, setModel] = useState(settings.aiModel.replace(/\s*\|\s*/g, '|'))
   const [customKey, setCustomKey] = useState('')
+  const [googleKey, setGoogleKey] = useState('')
+  const [googleModel, setGoogleModel] = useState(settings.googleModel.replace(/\s*\|\s*/g, '|'))
   const [tested, setTested] = useState<{ ok: boolean; message: string } | null>(null)
   const { busy, run } = useAction()
   const toast = useToast()
@@ -43,12 +46,19 @@ export default function AiSetup({ settings, onSaved, compact }: { settings: Sett
     setProvider(settings.aiProvider)
     setEndpoint(settings.aiEndpoint)
     setModel(settings.aiModel.replace(/\s*\|\s*/g, '|'))
+    setGoogleModel(settings.googleModel.replace(/\s*\|\s*/g, '|'))
   }, [settings])
 
   const saveAndTest = async () => {
     const input =
       provider === 'wriai'
         ? { aiProvider: provider, ...(wriaiKey.trim() ? { wriaiApiKey: wriaiKey.trim() } : {}) }
+        : provider === 'google'
+        ? {
+            aiProvider: provider,
+            ...(googleKey.trim() ? { googleApiKey: googleKey.trim() } : {}),
+            ...(googleModel !== settings.googleModel.replace(/\s*\|\s*/g, '|') ? { googleModel } : {})
+          }
         : {
             aiProvider: provider,
             ...(endpoint !== settings.aiEndpoint ? { aiEndpoint: endpoint } : {}),
@@ -60,6 +70,7 @@ export default function AiSetup({ settings, onSaved, compact }: { settings: Sett
     onSaved(saved)
     setWriaiKey('')
     setCustomKey('')
+    setGoogleKey('')
     const r = await run('test', () => invoke('ai:test'))
     if (r) {
       setTested(r)
@@ -67,13 +78,16 @@ export default function AiSetup({ settings, onSaved, compact }: { settings: Sett
     }
   }
 
-  const keySet = provider === 'wriai' ? settings.wriaiKeySet : settings.aiApiKeySet
+  const keySet = provider === 'wriai' ? settings.wriaiKeySet : provider === 'google' ? settings.googleKeySet : settings.aiApiKeySet
 
   return (
     <div className="grid gap-4">
-      <div className={`grid gap-3 ${compact ? '' : 'sm:grid-cols-2'}`}>
+      <div className={`grid gap-3 ${compact ? '' : 'sm:grid-cols-3'}`}>
         <ProviderCard active={provider === 'wriai'} onClick={() => setProvider('wriai')} icon={<Sparkles className="size-4" />} title="Wriai API" badge="Recommended">
           No setup: paste the API key from your Wriai account. Generation is billed in Wriai credits by the number of characters written.
+        </ProviderCard>
+        <ProviderCard active={provider === 'google'} onClick={() => setProvider('google')} icon={<Gem className="size-4" />} title="Google Gemini">
+          Paste an API key from Google AI Studio. Gemini Flash has a free tier; paid use is billed by Google.
         </ProviderCard>
         <ProviderCard active={provider === 'custom'} onClick={() => setProvider('custom')} icon={<Wrench className="size-4" />} title="OpenAI-compatible">
           Bring your own endpoint and key (OpenAI, OpenRouter, a gateway, a local model). Billed by that provider.
@@ -99,6 +113,23 @@ export default function AiSetup({ settings, onSaved, compact }: { settings: Sett
               </button>{' '}
               (API access needs an active Wriai plan)
             </span>
+          </div>
+        </div>
+      ) : provider === 'google' ? (
+        <div className="grid gap-3">
+          <div className="grid grid-cols-2 gap-3">
+            <Field label={`Google API key${settings.googleKeySet ? ' (saved, leave empty to keep it)' : ''}`}>
+              <div className="relative">
+                <KeyRound className="absolute left-3 top-2.5 size-4 text-gray-400" />
+                <Input type="password" className="pl-9" value={googleKey} onChange={(e) => setGoogleKey(e.target.value)} placeholder="AIza..." />
+              </div>
+            </Field>
+            <Field label="Models" hint="Separated by | (first is primary)"><Input value={googleModel} onChange={(e) => setGoogleModel(e.target.value)} placeholder="gemini-2.5-flash" /></Field>
+          </div>
+          <div className="text-xs text-gray-500">
+            <button type="button" className="inline-flex items-center gap-1 font-medium text-gray-900 underline underline-offset-2" onClick={() => invoke('shell:openExternal', GOOGLE_KEY_URL)}>
+              Get a Google AI Studio key <ExternalLink className="size-3" />
+            </button>
           </div>
         </div>
       ) : (

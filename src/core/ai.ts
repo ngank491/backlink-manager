@@ -8,6 +8,8 @@ export interface AiGateway {
   url: string
   key: string
   models: string[]
+  /** Extra fields merged into every request body (e.g. Gemini's reasoning_effort). */
+  extra?: Record<string, unknown>
 }
 
 export interface ChatOptions {
@@ -33,6 +35,15 @@ export const WRIAI_MODEL = 'wriai-auto'
 
 export function wriaiGateway(apiKey: string, base = WRIAI_API_BASE): AiGateway {
   return { name: 'wriai', url: base, key: apiKey.trim(), models: [WRIAI_MODEL] }
+}
+
+/** Google Gemini through its OpenAI-compatible endpoint (key from https://aistudio.google.com/apikey). */
+export const GOOGLE_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/openai'
+export const GOOGLE_DEFAULT_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite']
+
+export function googleGateway(apiKey: string, models: string[] = GOOGLE_DEFAULT_MODELS): AiGateway {
+  // Thinking off on Flash models: faster, cheaper, and the token limit goes to the post itself.
+  return { name: 'google', url: GOOGLE_API_BASE, key: apiKey.trim(), models, extra: { reasoning_effort: 'none' } }
 }
 
 export function parseModelList(value: string | undefined, fallback: string[] = []): string[] {
@@ -132,6 +143,10 @@ function relaxParams(payload: Record<string, any>, detail: string, maxTokens: nu
     payload.max_completion_tokens = maxTokens
     changed = true
   }
+  if (msg.includes('reasoning') && 'reasoning_effort' in payload) {
+    delete payload.reasoning_effort
+    changed = true
+  }
   if (msg.includes('temperature') && 'temperature' in payload) {
     delete payload.temperature
     changed = true
@@ -156,7 +171,8 @@ export async function chat(gateways: AiGateway[], opts: ChatOptions): Promise<Ch
         ],
         ...(completionTokens ? {} : { temperature: opts.temperature ?? 0.7 }),
         [completionTokens ? 'max_completion_tokens' : 'max_tokens']: maxTokens,
-        ...(opts.json ? { response_format: { type: 'json_object' } } : {})
+        ...(opts.json ? { response_format: { type: 'json_object' } } : {}),
+        ...(gw.extra && !(gw.name === 'google' && !/flash/i.test(model)) ? gw.extra : {})
       }
       for (let attempt = 0; attempt < 3; attempt++) {
         try {

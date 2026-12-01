@@ -126,11 +126,13 @@ export interface ProjectStats {
   drafts: number
 }
 
-export type AiProvider = 'wriai' | 'custom'
+export type AiProvider = 'wriai' | 'custom' | 'google'
 
 export interface Settings {
   aiProvider: AiProvider
   wriaiKeySet: boolean
+  googleKeySet: boolean
+  googleModel: string
   bravePath: string
   /** Display name of the browser in use ('Brave', 'Chrome', 'Microsoft Edge', ...), or 'none' */
   browserName: string
@@ -158,6 +160,9 @@ export interface SettingsInput {
   aiProvider?: AiProvider
   /** Wriai API key (wri_live_...); empty string clears it */
   wriaiApiKey?: string
+  /** Google AI Studio (Gemini) API key; empty string clears it */
+  googleApiKey?: string
+  googleModel?: string
   bravePath?: string
   closeToTray?: boolean
   linkCheckIntervalHours?: number

@@ -3,7 +3,7 @@ import { app } from 'electron'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import dotenv from 'dotenv'
-import { gatewaysFromEnv, parseModelList, wriaiGateway, WRIAI_API_BASE, type AiGateway } from '@core/ai'
+import { gatewaysFromEnv, googleGateway, GOOGLE_DEFAULT_MODELS, parseModelList, wriaiGateway, WRIAI_API_BASE, type AiGateway } from '@core/ai'
 import { settingsRepo } from './repo'
 import { browserKind, browserName, detectBrave } from './browser'
 import type { AiProvider, Settings, SettingsInput } from '@shared/types'
@@ -76,14 +76,26 @@ export function wriaiKey(): string {
   return settingsRepo.get('wriaiApiKey') || process.env.WRIAI_API_KEY?.trim() || ''
 }
 
+export function googleKey(): string {
+  return settingsRepo.get('googleApiKey') || process.env.GOOGLE_API_KEY?.trim() || process.env.GEMINI_API_KEY?.trim() || ''
+}
+
+export function googleModels(): string[] {
+  return parseModelList(settingsRepo.get('googleModel') || process.env.GOOGLE_TEXT_MODEL, GOOGLE_DEFAULT_MODELS)
+}
+
 /** Wriai is the default for new users; existing setups with an OpenAI-compatible key keep "custom". */
 export function aiProvider(): AiProvider {
   const saved = settingsRepo.get('aiProvider')
-  if (saved === 'wriai' || saved === 'custom') return saved
+  if (saved === 'wriai' || saved === 'custom' || saved === 'google') return saved
   return customGateways().length && !wriaiKey() ? 'custom' : 'wriai'
 }
 
 export function aiGateways(): AiGateway[] {
+  if (aiProvider() === 'google') {
+    const key = googleKey()
+    return key ? [googleGateway(key, googleModels())] : []
+  }
   if (aiProvider() === 'wriai') {
     const key = wriaiKey()
     return key ? [wriaiGateway(key, process.env.WRIAI_API_BASE || WRIAI_API_BASE)] : []
@@ -105,6 +117,8 @@ export function getSettings(): Settings {
   return {
     aiProvider: aiProvider(),
     wriaiKeySet: !!wriaiKey(),
+    googleKeySet: !!googleKey(),
+    googleModel: googleModels().join(' | '),
     bravePath: getBravePath() || '',
     browserName: browserName(getBravePath()),
     profileDir: profileDir(),
@@ -133,7 +147,9 @@ export function saveSettings(input: SettingsInput): Settings {
     ['aiModel', 'aiModel'],
     ['aiApiKey', 'aiApiKey'],
     ['ahrefsApiKey', 'ahrefsApiKey'],
-    ['wriaiApiKey', 'wriaiApiKey']
+    ['wriaiApiKey', 'wriaiApiKey'],
+    ['googleApiKey', 'googleApiKey'],
+    ['googleModel', 'googleModel']
   ] as const) {
     const v = input[field]
     if (v === undefined) continue
