@@ -24,8 +24,8 @@ npmRebuild: true
 # attaches the installers and these files to a draft release, which goes live when you publish it.
 publish:
   provider: github
-  owner: BoxiBoxi
-  repo: backlink-launchpad
+  owner: ngank491
+  repo: backlink-launchpad-web
   releaseType: release
 
 win:

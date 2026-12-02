@@ -7,7 +7,7 @@ import { autoUpdater } from 'electron-updater'
 import type { UpdateStatus } from '@shared/types'
 import { emit } from './events'
 
-const RELEASES_URL = 'https://github.com/BoxiBoxi/backlink-launchpad/releases/latest'
+const RELEASES_URL = 'https://github.com/ngank491/backlink-launchpad-web/releases/latest'
 const CHECK_EVERY_MS = 6 * 60 * 60 * 1000
 const canInstall = process.platform !== 'darwin'
 

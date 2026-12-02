@@ -5,16 +5,16 @@
 <h1 align="center">Backlink Launchpad</h1>
 <p align="center"><b>by <a href="https://wriai.com">Wriai</a></b> · plan, write and track launch posts and backlinks on 500+ directories and communities</p>
 
-> **This is the web fork** of [BoxiBoxi/backlink-launchpad](https://github.com/BoxiBoxi/backlink-launchpad) (MIT): the same app served by a Node server and used in the browser, with a Vietnamese interface and Google Gemini support. Build with `pnpm build:web`, run `node out/server/index.cjs`, and **always put it behind an authenticating reverse proxy**: the server has no login of its own. Setup and usage (Vietnamese): [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md). The rest of this README describes the original desktop app.
+> **This is a fork** of [BoxiBoxi/backlink-launchpad](https://github.com/BoxiBoxi/backlink-launchpad) (MIT) with a Vietnamese interface (switchable to English), Google Gemini as an AI provider, and a **web version** served by a Node server. Desktop installers (Windows, macOS, Linux) are on the [Releases](../../releases/latest) page and update themselves from this repository. For the web version: build with `pnpm build:web`, run `node out/server/index.cjs`, and **always put it behind an authenticating reverse proxy**: the server has no login of its own. Setup and usage (Vietnamese): [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md). The rest of this README describes the original desktop app.
 
 
 <p align="center">
-  <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases/latest"><img src="https://img.shields.io/github/v/release/BoxiBoxi/backlink-launchpad?color=10B981&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases"><img src="https://img.shields.io/github/downloads/BoxiBoxi/backlink-launchpad/total?color=0EA5E9&label=downloads" alt="Downloads" /></a>
-  <a href="https://github.com/BoxiBoxi/backlink-launchpad/actions/workflows/ci.yml"><img src="https://github.com/BoxiBoxi/backlink-launchpad/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/BoxiBoxi/backlink-launchpad?color=6366F1" alt="MIT license" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/github/v/release/ngank491/backlink-launchpad-web?color=10B981&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/releases"><img src="https://img.shields.io/github/downloads/ngank491/backlink-launchpad-web/total?color=0EA5E9&label=downloads" alt="Downloads" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml"><img src="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/ngank491/backlink-launchpad-web?color=6366F1" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-111827" alt="Windows, macOS, Linux" />
-  <a href="https://github.com/BoxiBoxi/backlink-launchpad/stargazers"><img src="https://img.shields.io/github/stars/BoxiBoxi/backlink-launchpad?style=flat&color=F59E0B" alt="GitHub stars" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/stargazers"><img src="https://img.shields.io/github/stars/ngank491/backlink-launchpad-web?style=flat&color=F59E0B" alt="GitHub stars" /></a>
 </p>
 <p align="center">
   <img src="https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white" alt="Electron" />
@@ -22,11 +22,11 @@
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
   <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/AI-Wriai%20API%20%7C%20OpenAI--compatible-10B981" alt="AI: Wriai API or OpenAI-compatible" />
+  <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20Wriai%20%7C%20OpenAI--compatible-10B981" alt="AI: Google Gemini, Wriai API or OpenAI-compatible" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a> <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a> <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a> <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a> <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" /></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.vi.md">Tiếng Việt</a></p>
@@ -48,7 +48,7 @@ everything, and you review and click submit yourself.
 
 | | |
 | --- | --- |
-| **Site catalog** | 414 places to publish: AI/SaaS directories, launch platforms, UGC blogs, communities, forums, Q&A (English and Vietnamese). Each has a priority score (0-100), Ahrefs DR (one click, free), type, language, link rules and an alive check. |
+| **Site catalog** | 559 places to publish: AI/SaaS directories, launch platforms, UGC blogs, communities, forums, Q&A (English and Vietnamese). Each has a priority score (0-100), Ahrefs DR (one click, free), type, language, link rules and an alive check. |
 | **Projects** | A brand profile per product: description, target URLs with anchor texts, logo and screenshots. |
 | **AI writing** | On the Publish page, one click writes a unique, value-first post per site, in that site's language, length and format (HTML, Markdown or plain text). WYSIWYG editor, preview, Regenerate with your own instructions, and PDF export (for Yumpu, Issuu, Scribd, SlideShare). |
 | **Publish** | Opens each submit page in a separate browser profile, fills title and body, attaches logo and screenshots. **Start session** walks the queue by priority and saves the live post URL automatically when you publish (with Undo). |
@@ -90,8 +90,9 @@ monitor keeps working; use **Quit** in the tray menu to exit (turn this off in S
 A setup guide opens on first launch (reopen it any time from **Setup guide** in the sidebar):
 
 1. **Browser**: found automatically, or set its path.
-2. **AI writing**: choose one:
-   - **Wriai API** (recommended): paste the API key from your [Wriai account](https://wriai.com/dashboard/api-docs).
+2. **AI writing**: choose one of three:
+   - **Google Gemini** (this fork, free tier available): paste an API key from [Google AI Studio](https://aistudio.google.com/apikey). Default model `gemini-3.8-flash`, fallback `gemini-3.5-flash-lite`.
+   - **Wriai API**: paste the API key from your [Wriai account](https://wriai.com/dashboard/api-docs).
      Generation is billed in Wriai credits by characters written. API keys need an active paid Wriai plan.
    - **OpenAI-compatible**: your own endpoint, model and key (OpenAI, OpenRouter, a gateway or a local model).
 3. **Sign in** to the sites you will use, in the app's own browser profile. Logins are remembered.
