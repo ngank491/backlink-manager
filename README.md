@@ -1,212 +1,187 @@
-<p align="center">
-  <img src="build/icon.png" width="96" alt="Backlink Launchpad logo" />
-</p>
+<h1 align="center">Backlink Manager</h1>
 
-<h1 align="center">Backlink Launchpad</h1>
-<p align="center"><b>by <a href="https://wriai.com">Wriai</a></b> · plan, write and track launch posts and backlinks on 500+ directories and communities</p>
-
-> **This is a fork** of [BoxiBoxi/backlink-launchpad](https://github.com/BoxiBoxi/backlink-launchpad) (MIT) with a Vietnamese interface (switchable to English), Google Gemini as an AI provider, and a **web version** served by a Node server. Desktop installers (Windows, macOS, Linux) are on the [Releases](../../releases/latest) page and update themselves from this repository. For the web version: build with `pnpm build:web`, run `node out/server/index.cjs`, and **always put it behind an authenticating reverse proxy**: the server has no login of its own. Setup and usage (Vietnamese): [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md). The rest of this README describes the original desktop app.
-
+<p align="center"><b>Plan, write and track backlinks for your website, from one place.</b><br />
+Desktop app for Windows, macOS and Linux, plus a self-hosted web version. English and Vietnamese interface.</p>
 
 <p align="center">
   <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/github/v/release/ngank491/backlink-launchpad-web?color=10B981&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases"><img src="https://img.shields.io/github/downloads/ngank491/backlink-launchpad-web/total?color=0EA5E9&label=downloads" alt="Downloads" /></a>
   <a href="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml"><img src="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/ngank491/backlink-launchpad-web?color=6366F1" alt="MIT license" /></a>
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-111827" alt="Windows, macOS, Linux" />
-  <a href="https://github.com/ngank491/backlink-launchpad-web/stargazers"><img src="https://img.shields.io/github/stars/ngank491/backlink-launchpad-web?style=flat&color=F59E0B" alt="GitHub stars" /></a>
-</p>
-<p align="center">
-  <img src="https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white" alt="Electron" />
-  <img src="https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-0F172A?logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
-  <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20Wriai%20%7C%20OpenAI--compatible-10B981" alt="AI: Google Gemini, Wriai API or OpenAI-compatible" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366F1" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI--compatible%20%7C%20Wriai-0EA5E9" alt="AI providers" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a> <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a> <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a>
+  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" /></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.vi.md">Tiếng Việt</a></p>
 
-<p align="center">
-  <a href="https://youtu.be/mmWag7j5-RI"><img src="docs/video-thumb-en.png" width="720" alt="Watch the Backlink Launchpad tutorial on YouTube" /></a>
-  <br /><sub>▶ <a href="https://youtu.be/mmWag7j5-RI">Watch the tutorial on YouTube</a></sub>
-</p>
+<p align="center"><img src="docs/screenshots/en/dashboard.png" width="900" alt="Backlink Manager dashboard: links placed, live and dofollow per project" /></p>
 
-<p align="center">
-  <img src="docs/screenshots/hero.png" width="900" alt="Backlink Launchpad: dashboard, link monitor and site catalog" />
-</p>
+## What is Backlink Manager?
 
-Backlink Launchpad is a free desktop app for founders and marketers who promote a product by listing it on directories,
-launch sites, blogs and communities. It is a **campaign manager and posting assistant, not a spam bot**: it prepares
-everything, and you review and click submit yourself.
+Getting backlinks is mostly repetitive work: finding the right places to post, writing a different text for each one,
+filling the same forms again and again, then checking months later whether the link is still there.
+Backlink Manager organises that work:
 
-## What it does
+1. You describe your website once (a **project**).
+2. You choose suitable places from a **catalog of 559 sites**: directories, launch platforms, blogs, communities, forums, Q&A.
+3. **AI writes a draft** for each site, in the right language, length and format.
+4. You open the submit page, **review, paste and click submit yourself**.
+5. The app **checks your links** on a schedule: is the page up, is the link still there, is it dofollow?
+
+It is a work organiser, not a spam bot: it never submits forms, never solves CAPTCHAs and never creates accounts for you.
+
+## Features
 
 | | |
-| --- | --- |
-| **Site catalog** | 559 places to publish: AI/SaaS directories, launch platforms, UGC blogs, communities, forums, Q&A (English and Vietnamese). Each has a priority score (0-100), Ahrefs DR (one click, free), type, language, link rules and an alive check. |
-| **Projects** | A brand profile per product: description, target URLs with anchor texts, logo and screenshots. |
-| **AI writing** | On the Publish page, one click writes a unique, value-first post per site, in that site's language, length and format (HTML, Markdown or plain text). WYSIWYG editor, preview, Regenerate with your own instructions, and PDF export (for Yumpu, Issuu, Scribd, SlideShare). |
-| **Publish** | Opens each submit page in a separate browser profile, fills title and body, attaches logo and screenshots. **Start session** walks the queue by priority and saves the live post URL automatically when you publish (with Undo). |
-| **Link monitor** | Re-checks every placed link: page live, link present, `rel` (dofollow, nofollow, ugc, sponsored), anchor text. |
+|---|---|
+| **Projects** | One profile per website or product: name, domain, tagline, short and long description, logo, screenshots, target URLs with anchor texts. The AI uses this profile for every post. |
+| **Site catalog** | 559 places to publish: 223 directories, 95 communities, 89 forums, 72 UGC blogs, 71 launch platforms and 9 Q&A sites; 496 in English and 63 in Vietnamese. Each site has a priority score (0 to 100), type, language, posting rules and a reachability check. Optional Ahrefs Domain Rating with your own key. You can add your own sites. |
+| **AI writing** | One click writes a unique post per site. Three providers: **Google Gemini** (free tier available), any **OpenAI-compatible** API (OpenAI, OpenRouter, a local model...) and **Wriai**. Rich editor, preview, regenerate with your own instructions, PDF export for document-sharing sites. |
+| **Publishing queue** | Per-project list of sites with a status (to do, posted, skipped). **Open** takes you to the submit page; in the desktop app a browser extension pre-fills the form. You review and submit, then mark the task as posted with the live URL. |
+| **Link monitor** | Re-checks every placed link: page live, link present, `rel` (dofollow, nofollow, ugc, sponsored) and anchor text. Runs automatically, every 24 hours by default. |
+| **Form memory** | The desktop extension remembers what you typed in submit forms (pricing, category, social links...) per project and fills the same fields on the next sites. Passwords and card numbers are never stored. |
+| **Two languages** | Complete English and Vietnamese interface; switch at the bottom of the sidebar. |
+| **Desktop or web** | Install it on your computer, or run the web version on your own server and use it from any browser. |
 
 ## Screenshots
 
 | | |
-| --- | --- |
-| <img src="docs/screenshots/dashboard.png" alt="Dashboard" /> | <img src="docs/screenshots/projects.png" alt="Projects" /> |
-| <img src="docs/screenshots/link-monitor.png" alt="Link monitor" /> | <img src="docs/screenshots/catalog.png" alt="Site catalog" /> |
-| <img src="docs/screenshots/publish.png" alt="Publish" /> | |
+|---|---|
+| <img src="docs/screenshots/en/projects.png" alt="Projects" /> | <img src="docs/screenshots/en/catalog.png" alt="Site catalog" /> |
+| <img src="docs/screenshots/en/publish.png" alt="Publishing queue" /> | <img src="docs/screenshots/en/links.png" alt="Link monitor" /> |
 
-## Responsible use
+## Download and install
 
-The app **never submits a form, never solves a CAPTCHA and never creates an account**. You sign in, review every post,
-and press submit. Read each community's rules (most subreddits ban self-promotion), disclose that you are the maker,
-post value first, and spread posts out over time. Spammy posting gets accounts banned and hurts your domain.
+Get the installer for your system from the [latest release](https://github.com/ngank491/backlink-launchpad-web/releases/latest).
 
-## Install
+| System | File |
+|---|---|
+| **Windows 10/11 (64-bit)** | `Backlink-Launchpad-Setup-<version>.exe` |
+| macOS, Apple chip (M1 or later) | `Backlink-Launchpad-<version>-arm64.dmg` |
+| macOS, Intel chip | `Backlink-Launchpad-<version>-x64.dmg` |
+| Linux (64-bit) | `Backlink-Launchpad-<version>-x86_64.AppImage` |
 
-1. Download the installer for your system from the [latest release](../../releases/latest):
-   - Windows: `Backlink-Launchpad-Setup-x.y.z.exe`
-   - macOS: `Backlink-Launchpad-x.y.z-arm64.dmg` (Apple silicon) or `-x64.dmg` (Intel)
-   - Linux: `Backlink-Launchpad-x.y.z-x86_64.AppImage`
-2. The builds are not code-signed yet:
-   - Windows SmartScreen: click **More info**, then **Run anyway**.
-   - macOS: right-click the app, choose **Open**, then **Open** again.
-   - Linux: `chmod +x Backlink-Launchpad-*.AppImage`, then run it.
-3. The app uses Brave, Chrome or Microsoft Edge, whichever is installed (Windows always has Edge).
+> The installer files of version 0.2.0 still carry the earlier name "Backlink-Launchpad". They will be renamed in the next release.
 
-Updates install themselves on Windows and Linux: the app checks GitHub at startup and every 6 hours, downloads a new
-version in the background and offers **Restart to update** (it also installs when you quit). On macOS it tells you a
-new version is out and opens the download page. Closing the window keeps the app running in the tray so the link
-monitor keeps working; use **Quit** in the tray menu to exit (turn this off in Settings).
+**Windows**
+1. Run the `.exe`. The installer is not code-signed yet, so Windows SmartScreen shows a warning: click **More info**, then **Run anyway**.
+2. Choose a folder (no administrator rights needed) and click **Install**.
+3. Start the app from the Start menu. It uses Microsoft Edge, which every Windows has, or Brave or Chrome if installed.
 
-## First run
+**macOS:** open the `.dmg` and drag the app to Applications. The first time, right-click the app, choose **Open**, then **Open** again. If macOS says the app is damaged, run `xattr -cr "/Applications/Backlink Launchpad.app"` once.
 
-A setup guide opens on first launch (reopen it any time from **Setup guide** in the sidebar):
+**Linux:** `chmod +x Backlink-Launchpad-*.AppImage`, then run it.
 
-1. **Browser**: found automatically, or set its path.
-2. **AI writing**: choose one of three:
-   - **Google Gemini** (this fork, free tier available): paste an API key from [Google AI Studio](https://aistudio.google.com/apikey). Default model `gemini-3.8-flash`, fallback `gemini-3.5-flash-lite`.
-   - **Wriai API**: paste the API key from your [Wriai account](https://wriai.com/dashboard/api-docs).
-     Generation is billed in Wriai credits by characters written. API keys need an active paid Wriai plan.
-   - **OpenAI-compatible**: your own endpoint, model and key (OpenAI, OpenRouter, a gateway or a local model).
-3. **Sign in** to the sites you will use, in the app's own browser profile. Logins are remembered.
-4. **Create a project**, add 10-30 high-priority sites on the Publish page, generate posts, and start a session.
+**Updates:** on Windows and Linux the app checks this repository's releases at start and every 6 hours, downloads a new version in the background and installs it when you restart. On macOS it tells you a new version is out and opens the download page.
 
-Optional: add an Ahrefs API key in Settings to fill the DR column (uses the free DR endpoint, 0 API units).
-Once a site's DR is known, its priority becomes 70% the researched score and 30% DR; a priority you edit by hand is kept.
+## Quick start
 
-### Browser extension: filling forms
+1. **Settings → AI writing:** choose Google Gemini, paste a key from [Google AI Studio](https://aistudio.google.com/apikey), click **Save and test**.
+2. **Projects → New project:** fill in your website details. The long description matters most, because the AI writes from it.
+3. **Site catalog:** browse and filter by type, language and priority to see which sites fit your business.
+4. **Publish → Add sites:** pick 20 to 40 relevant sites for the project's queue.
+5. **For each site:** **Generate** a draft, review it in **Edit post**, click **Open**, sign in on the site, paste, check and submit.
+6. **Mark as posted** with the URL of your live post. The link moves to the **Link monitor**.
 
-**Open** in Publish opens the submit page in a normal browser window, so bot checks such as Cloudflare pass. The
-**Backlink Launchpad extension** fills the form there and shows a panel to fill again, copy the title or body, and save the
-live post URL once you have published. You still review and submit yourself.
-Brave and Microsoft Edge load the extension by themselves. Chrome needs it added once (Settings > Browser extension shows how).
+The [user guide](docs/USER-GUIDE.md) explains every screen step by step.
 
-The extension also fills **sign-up and sign-in forms** on catalog sites, like a password manager: your details come from
-**Settings > Sign-up profile**, and each site gets its own strong password, kept encrypted with your computer's keychain
-(**Settings > Saved accounts** to copy it later). It never ticks terms boxes and never clicks the sign-up button.
+## Good practice
 
-**Form memory:** what you type into a submit form (tagline, pricing, category, social links...) is remembered for the
-project and filled into the same fields on the next sites, even when they are labelled differently. Fields it is not sure
-about are offered as suggestions on the page. Review, edit or forget values in **Projects > Form memory**. Passwords,
-card numbers, codes and API keys are never remembered.
+- **Relevance first:** 20 to 40 sites that match your industry and language beat 500 random ones.
+- **Edit every AI draft:** check prices, numbers and names before posting.
+- **Spread posts out:** 3 to 5 sites per week looks natural; dozens a day look like spam.
+- **Follow each community's rules:** say you are the maker, share something useful, avoid link-only posts.
+- **Mix anchor texts:** brand name, bare URL and generic words, with only a few exact keywords.
 
-**Form recipes and sharing:** the extension also learns *which field means what* on each site (for example the field
-`#pitch` on betalist.com is the tagline). Recipes hold no personal values, so they are shared:
-[catalog/forms.json](catalog/forms.json) ships with the app, and **Settings > Browser extension > Form recipes > Export**
-gives a file to send to your team or to add to `catalog/forms.json` in a pull request. A project's remembered values can
-be exported and imported too (**Projects > Form memory**), to work on the same launch with a teammate.
+## Web version (self-hosted)
 
-## Your data
-
-Everything stays on your computer:
-
-| How the app runs | Data folder |
-| --- | --- |
-| Installed app | Windows `%APPDATA%\BacklinkBuilder`, macOS `~/Library/Application Support/BacklinkBuilder`, Linux `~/.config/BacklinkBuilder` |
-| `pnpm dev` | `<repo>/data` (gitignored) |
-| `BB_USER_DATA=<dir>` | that folder (used by tests) |
-
-The folder holds the SQLite database, the browser profile with your logins (cookies) and cached favicons.
-Back it up to keep your projects; never share it, because it contains your sessions.
-
-## Build from source
-
-Requirements: Node 22+, pnpm 10.
+The same app can run on a Linux server and be used from a browser:
 
 ```bash
 pnpm install
-cp .env.example .env   # optional: keys for development
-pnpm dev               # run the app
-pnpm typecheck         # tsc for main/preload/core and renderer
-pnpm test              # post URL detection + catalog validation
-pnpm build:win         # or build:mac / build:linux -> installers in release/
+pnpm build:web
+PORT=8096 HOST=127.0.0.1 NODE_ENV=production node out/server/index.cjs
 ```
 
-Releasing: bump `version` in `package.json`, then push a tag like `v0.2.0`. `.github/workflows/release.yml` builds all
-three platforms and attaches the installers, `*.blockmap` and `latest*.yml` to a draft GitHub Release. Publishing the
-draft is what ships the update: installed apps (0.1.3 and later) pick it up within 6 hours or at their next start.
+**The web server has no login of its own.** Keep it on `127.0.0.1` and put a reverse proxy with authentication and HTTPS
+in front of it (for example Caddy `forward_auth`, oauth2-proxy or Cloudflare Access). Differences from the desktop app:
+**Open** opens the submit page in a new tab and copies the post to your clipboard; the form-filling extension and automatic
+posting sessions are desktop only. Setup, a systemd example and security notes are in the
+[user guide](docs/USER-GUIDE.md#web-version-for-administrators).
 
-### Environment variables (optional, all can be set in the app instead)
+## Your data
 
-| Variable | Meaning |
-| --- | --- |
-| `WRIAI_API_KEY` | Wriai API key (`wri_live_...`) for the Wriai provider |
-| `WRIAI_API_BASE` | Override the Wriai AI endpoint (default `https://wriai.com/api/v1/ai`, see [docs/wriai-ai-api.md](docs/wriai-ai-api.md)) |
-| `OPENAI_END_POINT`, `OPENAI_API_KEY`, `OPENAI_TEXT_MODEL` | OpenAI-compatible provider; models separated by `\|` |
-| `OPENAI_END_POINT_BK_1`, `OPENAI_API_KEY_BK_1`, `OPENAI_TEXT_MODEL_BK_1` | Fallback gateway |
-| `OPENAI_TIMEOUT_MS` | Request timeout (default 120000) |
-| `AHREFS_API_KEY` | Ahrefs key for Fetch DR |
+Projects, posts, links, settings and API keys stay on your computer (or your server) in a local SQLite database.
 
-## Contributing to the catalog
+| Where | Data folder |
+|---|---|
+| Windows | `%APPDATA%\BacklinkBuilder` |
+| macOS | `~/Library/Application Support/BacklinkBuilder` |
+| Linux | `~/.config/BacklinkBuilder` |
+| Web version and development | `./data`, or the folder set in `BB_USER_DATA` |
 
-The catalog is one file: [`catalog/sites.json`](catalog/sites.json). To add or fix a site, edit it and run `pnpm test`
-(checks required fields, allowed values, https URLs and duplicates). Fields:
+Saved site passwords are encrypted. The app has no server of its own: it only connects to the AI provider and Ahrefs you
+configure, the sites you open or check, and GitHub for updates. Back up the data folder and never share it, because it
+holds your keys and browser sessions.
 
-```jsonc
-{
-  "name": "Product Hunt",
-  "url": "https://www.producthunt.com",
-  "submitUrl": "https://www.producthunt.com/posts/new",
-  "type": "launch",              // directory | launch | ugc_blog | community | forum | qa
-  "language": "en",              // en | vi
-  "priority": 92,                // 0-100: relevance, cost/effort, link value (blended 70/30 with DR in the app)
-  "format": "plain",             // plain | markdown | html (what the site's editor accepts)
-  "topics": ["startup", "saas"],
-  "rules": "One or two sentences: free/paid, moderation, link policy.",
-  "needsReview": true,           // optional: submit URL or policy not verified yet
-  "maxLength": 500               // optional: body length limit in characters
-}
+## For developers
+
+Requirements: Node.js 22 or later, pnpm 10.
+
+```bash
+pnpm install
+pnpm dev          # desktop app in development mode
+pnpm typecheck    # TypeScript checks
+pnpm test         # post URL detection, catalog validation, translations
+pnpm build:web    # web version -> out/web and out/server/index.cjs
+pnpm build:win    # Windows installer -> release/ (also build:mac, build:linux)
 ```
 
-Do not claim dofollow/nofollow without checking a real placed link; the app learns it from the link monitor.
-After adding sites, bump `CATALOG_VERSION` in `src/core/catalogSeed.ts` so existing installs pick them up.
+**Optional environment variables** (all of them can also be set inside the app):
 
-## Code layout
+| Variable | Purpose |
+|---|---|
+| `GOOGLE_API_KEY` or `GEMINI_API_KEY`, `GOOGLE_TEXT_MODEL` | Google Gemini key and models (separate several models with `\|`) |
+| `OPENAI_END_POINT`, `OPENAI_API_KEY`, `OPENAI_TEXT_MODEL` | OpenAI-compatible provider |
+| `OPENAI_END_POINT_BK_1`, `OPENAI_API_KEY_BK_1`, `OPENAI_TEXT_MODEL_BK_1` | Fallback provider |
+| `OPENAI_TIMEOUT_MS` | AI request timeout in milliseconds (default 120000) |
+| `WRIAI_API_KEY`, `WRIAI_API_BASE` | Wriai provider ([API contract](docs/wriai-ai-api.md)) |
+| `AHREFS_API_KEY` | Ahrefs key for Domain Rating |
+| `BB_USER_DATA` | Data folder |
+| `PORT`, `HOST`, `BB_VERSION` | Web version: listen address and version label |
+
+**Project layout**
 
 ```
-catalog/        sites.json (the catalog)
-src/core/       portable logic, no Electron: ai.ts, contentGen.ts, linkAnalysis.ts, postDetect.ts, ahrefs.ts, catalogSeed.ts
-src/main/       Electron main: db/, repo.ts, ipc.ts, browser.ts, session.ts, tasks.ts, checker.ts, drScan.ts, pdf.ts, favicon.ts,
-                bridge.ts (local server for the browser extension)
-extension/      browser extension (Manifest V3) that fills forms in the normal browser window
-src/preload/    typed IPC bridge (window.api)
-src/shared/     types shared by all layers, including the IPC contract
-src/renderer/   React + Tailwind UI
-resources/      logo.svg (source of build/icon.png)
-docs/           Wriai AI API contract, screenshots
+src/core/        logic without Electron: AI providers, post writing, link analysis, Ahrefs, catalog seeding
+src/main/        desktop main process: database, IPC handlers, browser control, link checker, updater, tray
+src/server/      web version: HTTP server and an Electron stand-in that reuse src/main
+src/renderer/    React + Tailwind interface; i18n/ holds the Vietnamese dictionary
+src/preload/     typed bridge between the interface and the main process
+src/shared/      types shared by every layer
+extension/       browser extension that pre-fills submit forms (desktop)
+catalog/         sites.json (the site catalog) and forms.json (shared form recipes)
+scripts/         build helpers and tests
 ```
 
-## License
+**Releasing:** raise `version` in `package.json`, add notes in `docs/release-notes/`, push a tag `vX.Y.Z`. The Release
+workflow builds the Windows, macOS and Linux installers and attaches them to a draft release; publishing the draft delivers
+the update to installed apps.
 
-[MIT](LICENSE) © 2026 Wriai. Site names and logos in the catalog belong to their owners.
+**Adding sites to the catalog:** edit `catalog/sites.json` (name, url, submitUrl, type, language, priority, format, topics,
+rules), run `pnpm test`, and raise `CATALOG_VERSION` in `src/core/catalogSeed.ts` so installed apps import the new sites.
+Do not put Domain Rating values in the file: Ahrefs does not allow redistributing them.
 
-Domain Rating by [Ahrefs](https://ahrefs.com/). DR is fetched on each user's machine with their own Ahrefs key, under the
-[Ahrefs DR license](https://ahrefs.com/legal/domain-rating-license); the catalog file must not contain DR values
-(bulk redistribution is not allowed).
+## License and credits
+
+Released under the [MIT license](LICENSE). Backlink Manager is built on the open-source
+[Backlink Launchpad](https://github.com/BoxiBoxi/backlink-launchpad) project (MIT, © 2026 Wriai); this repository adds the
+Vietnamese interface, Google Gemini support, the web version and its own documentation.
+
+Site names and logos in the catalog belong to their owners. Domain Rating data comes from [Ahrefs](https://ahrefs.com/) and is
+fetched on each user's machine with their own key, under the
+[Ahrefs DR license](https://ahrefs.com/legal/domain-rating-license).

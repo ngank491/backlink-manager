@@ -3,7 +3,7 @@
   "productName": "Backlink Launchpad",
   "version": "0.2.0",
   "license": "MIT",
-  "description": "Backlink Launchpad by Wriai: plan, write and track launch posts and backlinks on 500+ directories and communities (human-in-the-loop).",
+  "description": "Backlink Manager: plan, write and track backlinks on 559 sites, with AI drafts (Gemini, OpenAI-compatible, Wriai) and link monitoring. You review and submit every post.",
   "private": true,
   "main": "./out/main/index.js",
   "author": {
@@ -63,5 +63,5 @@
     "electron-updater": "^6.8.11",
     "playwright-core": "^1.65.1"
   },
-  "homepage": "https://wriai.com"
+  "homepage": "https://github.com/ngank491/backlink-launchpad-web"
 }

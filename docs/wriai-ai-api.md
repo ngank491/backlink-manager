@@ -1,6 +1,6 @@
-# Wriai AI API (contract used by Backlink Launchpad)
+# Wriai AI API (contract used by Backlink Manager)
 
-Backlink Launchpad can write content through Wriai instead of the user's own OpenAI-compatible key.
+Backlink Manager can write content through Wriai instead of the user's own OpenAI-compatible key.
 The app only needs one OpenAI-compatible endpoint on wriai.com, authenticated with the user's existing
 developer key (`wri_live_...`, same keys as the Wriai REST API v1) and paid in Wriai credits.
 
