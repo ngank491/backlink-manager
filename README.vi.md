@@ -4,16 +4,16 @@
 Ứng dụng desktop cho Windows, macOS, Linux và bản web tự cài trên server. Giao diện tiếng Việt và tiếng Anh.</p>
 
 <p align="center">
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/github/v/release/ngank491/backlink-launchpad-web?color=10B981&label=release" alt="Bản phát hành mới nhất" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml"><img src="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/github/v/release/ngank491/backlink-manager?color=10B981&label=release" alt="Bản phát hành mới nhất" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/actions/workflows/ci.yml"><img src="https://github.com/ngank491/backlink-manager/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366F1" alt="Giấy phép MIT" /></a>
   <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI--compatible%20%7C%20Wriai-0EA5E9" alt="Nhà cung cấp AI" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/T%E1%BA%A3i-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Tải cho Windows" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/T%E1%BA%A3i-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Tải cho macOS" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/T%E1%BA%A3i-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Tải cho Linux" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/badge/T%E1%BA%A3i-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Tải cho Windows" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/badge/T%E1%BA%A3i-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Tải cho macOS" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/badge/T%E1%BA%A3i-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Tải cho Linux" /></a>
 </p>
 
 <p align="center"><a href="README.md">English</a> · <b>Tiếng Việt</b></p>
@@ -56,7 +56,7 @@ tự tạo tài khoản.
 
 ## Tải và cài đặt
 
-Tải bản cài cho máy của bạn ở [bản phát hành mới nhất](https://github.com/ngank491/backlink-launchpad-web/releases/latest).
+Tải bản cài cho máy của bạn ở [bản phát hành mới nhất](https://github.com/ngank491/backlink-manager/releases/latest).
 
 | Hệ điều hành | File |
 |---|---|

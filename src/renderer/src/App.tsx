@@ -97,7 +97,7 @@ ${e.url}`, {
           <div className="min-w-0">
             <div className="truncate text-sm font-semibold tracking-tight text-gray-900">{APP_NAME}</div>
             <div className="flex items-center gap-1.5 text-xs text-gray-400">
-              <button className="hover:text-emerald-600" onClick={() => invoke('shell:openExternal', 'https://github.com/ngank491/backlink-launchpad-web')}>
+              <button className="hover:text-emerald-600" onClick={() => invoke('shell:openExternal', 'https://github.com/ngank491/backlink-manager')}>
                 {APP_BY}
               </button>
               {appVersion && (

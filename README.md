@@ -4,16 +4,16 @@
 Desktop app for Windows, macOS and Linux, plus a self-hosted web version. English and Vietnamese interface.</p>
 
 <p align="center">
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/github/v/release/ngank491/backlink-launchpad-web?color=10B981&label=release" alt="Latest release" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml"><img src="https://github.com/ngank491/backlink-launchpad-web/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/github/v/release/ngank491/backlink-manager?color=10B981&label=release" alt="Latest release" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/actions/workflows/ci.yml"><img src="https://github.com/ngank491/backlink-manager/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-6366F1" alt="MIT license" /></a>
   <img src="https://img.shields.io/badge/AI-Gemini%20%7C%20OpenAI--compatible%20%7C%20Wriai-0EA5E9" alt="AI providers" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a>
-  <a href="https://github.com/ngank491/backlink-launchpad-web/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/badge/Download-Windows-0078D4?style=for-the-badge&logo=windows&logoColor=white" alt="Download for Windows" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/badge/Download-macOS-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" /></a>
+  <a href="https://github.com/ngank491/backlink-manager/releases/latest"><img src="https://img.shields.io/badge/Download-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black" alt="Download for Linux" /></a>
 </p>
 
 <p align="center"><b>English</b> · <a href="README.vi.md">Tiếng Việt</a></p>
@@ -56,7 +56,7 @@ It is a work organiser, not a spam bot: it never submits forms, never solves CAP
 
 ## Download and install
 
-Get the installer for your system from the [latest release](https://github.com/ngank491/backlink-launchpad-web/releases/latest).
+Get the installer for your system from the [latest release](https://github.com/ngank491/backlink-manager/releases/latest).
 
 | System | File |
 |---|---|

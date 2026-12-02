@@ -63,5 +63,5 @@
     "electron-updater": "^6.8.11",
     "playwright-core": "^1.65.1"
   },
-  "homepage": "https://github.com/ngank491/backlink-launchpad-web"
+  "homepage": "https://github.com/ngank491/backlink-manager"
 }

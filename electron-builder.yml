@@ -25,7 +25,7 @@ npmRebuild: true
 publish:
   provider: github
   owner: ngank491
-  repo: backlink-launchpad-web
+  repo: backlink-manager
   releaseType: release
 
 win:
