@@ -5,6 +5,9 @@
 <h1 align="center">Backlink Launchpad</h1>
 <p align="center"><b>by <a href="https://wriai.com">Wriai</a></b> · lên kế hoạch, viết bài và theo dõi backlink trên hơn 500 directory, launch site và cộng đồng</p>
 
+> **Đây là bản web (fork)** của [BoxiBoxi/backlink-launchpad](https://github.com/BoxiBoxi/backlink-launchpad) (MIT): cùng phần mềm, chạy bằng server Node và dùng qua trình duyệt, giao diện tiếng Việt, hỗ trợ Google Gemini. Build bằng `pnpm build:web`, chạy `node out/server/index.cjs`, và **luôn đặt sau một reverse proxy có đăng nhập**: server không có đăng nhập riêng. Cài đặt và sử dụng: [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md). Phần còn lại của README mô tả bản desktop gốc.
+
+
 <p align="center">
   <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases/latest"><img src="https://img.shields.io/github/v/release/BoxiBoxi/backlink-launchpad?color=10B981&label=release" alt="Latest release" /></a>
   <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases"><img src="https://img.shields.io/github/downloads/BoxiBoxi/backlink-launchpad/total?color=0EA5E9&label=downloads" alt="Downloads" /></a>

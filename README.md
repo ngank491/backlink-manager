@@ -5,6 +5,9 @@
 <h1 align="center">Backlink Launchpad</h1>
 <p align="center"><b>by <a href="https://wriai.com">Wriai</a></b> · plan, write and track launch posts and backlinks on 500+ directories and communities</p>
 
+> **This is the web fork** of [BoxiBoxi/backlink-launchpad](https://github.com/BoxiBoxi/backlink-launchpad) (MIT): the same app served by a Node server and used in the browser, with a Vietnamese interface and Google Gemini support. Build with `pnpm build:web`, run `node out/server/index.cjs`, and **always put it behind an authenticating reverse proxy**: the server has no login of its own. Setup and usage (Vietnamese): [HUONG-DAN-SU-DUNG.md](HUONG-DAN-SU-DUNG.md). The rest of this README describes the original desktop app.
+
+
 <p align="center">
   <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases/latest"><img src="https://img.shields.io/github/v/release/BoxiBoxi/backlink-launchpad?color=10B981&label=release" alt="Latest release" /></a>
   <a href="https://github.com/BoxiBoxi/backlink-launchpad/releases"><img src="https://img.shields.io/github/downloads/BoxiBoxi/backlink-launchpad/total?color=0EA5E9&label=downloads" alt="Downloads" /></a>
