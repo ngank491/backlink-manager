@@ -4,6 +4,7 @@ import type { PlacedLink } from '@shared/types'
 import type { PageProps } from '../App'
 import { fmtDate, invoke, useAction, useQuery, useToast } from '../lib'
 import { Badge, Button, Card, Dropdown, Empty, Field, Input, Modal, PageHeader, Stat } from '../components/ui'
+import { tr } from '../i18n'
 
 function RelBadge({ link }: { link: PlacedLink }) {
   if (link.lastCheckedAt === null) return <Badge>not checked</Badge>
@@ -105,7 +106,7 @@ export default function Links({ projectId }: PageProps) {
                     <div className="flex justify-end gap-1">
                       <Button size="sm" variant="ghost" icon={<RefreshCw className="size-3.5" />} loading={busy === `check-${l.id}`} onClick={() => check([l.id])} />
                       <Button size="sm" variant="ghost" icon={<ExternalLink className="size-3.5" />} onClick={() => invoke('shell:openExternal', l.pageUrl)} />
-                      <Button size="sm" variant="ghost" icon={<Trash2 className="size-3.5" />} onClick={async () => { if (confirm('Stop tracking this link?')) { await run('del', () => invoke('links:delete', l.id)); links.reload() } }} />
+                      <Button size="sm" variant="ghost" icon={<Trash2 className="size-3.5" />} onClick={async () => { if (confirm(tr('Stop tracking this link?'))) { await run('del', () => invoke('links:delete', l.id)); links.reload() } }} />
                     </div>
                   </td>
                 </tr>

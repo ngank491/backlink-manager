@@ -6,6 +6,7 @@ import { invoke, useAction, useQuery, useToast } from '../lib'
 import { Badge, Button, Card, Field, Input, PageHeader, Toggle } from '../components/ui'
 import AiSetup from '../components/AiSetup'
 import { useUpdateStatus } from '../components/UpdateNotice'
+import { tr } from '../i18n'
 
 export default function SettingsPage(_: PageProps) {
   const settings = useQuery('settings:get')
@@ -337,7 +338,7 @@ function SavedAccountsCard() {
                 icon={<Trash2 className="size-3.5" />}
                 title="Forget this account"
                 onClick={async () => {
-                  if (!confirm(`Forget the saved password for ${a.siteName}? The account on the site is not affected.`)) return
+                  if (!confirm(tr(`Forget the saved password for ${a.siteName}? The account on the site is not affected.`))) return
                   await run('del', () => invoke('accounts:delete', a.host))
                   accounts.reload()
                 }}

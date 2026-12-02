@@ -4,6 +4,7 @@ import { Brain, Download, Save, Trash2, Upload } from 'lucide-react'
 import type { FormMemoryEntry, Project } from '@shared/types'
 import { fmtDate, invoke, useAction, useQuery, useToast } from '../lib'
 import { Badge, Button, Empty, Input, Modal, Textarea, Toggle } from './ui'
+import { tr } from '../i18n'
 
 export default function FormMemoryModal({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const entries = useQuery('memory:list', project?.id ?? 0)
@@ -22,7 +23,7 @@ export default function FormMemoryModal({ project, onClose }: { project: Project
     entries.reload()
   }
   const forget = async (key: string | null) => {
-    if (key === null && !confirm(`Forget everything remembered for ${project.name}?`)) return
+    if (key === null && !confirm(tr(`Forget everything remembered for ${project.name}?`))) return
     await run('forget', () => invoke('memory:delete', { projectId: project.id, key }))
     entries.reload()
   }

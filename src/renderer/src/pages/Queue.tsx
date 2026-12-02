@@ -6,6 +6,7 @@ import { invoke, requestRefresh, useAction, useIncremental, useQuery, useRefresh
 import { Badge, Button, Card, Dropdown, Empty, Field, Input, Menu, Modal, PageHeader, Tabs, Toggle } from '../components/ui'
 import { LinkTypeBadge, priorityTone, SiteCell, SiteIcon, typeLabel } from '../components/site'
 import { ContentEditor } from '../components/ContentEditor'
+import { tr } from '../i18n'
 
 const statusTone = { queued: 'gray', opened: 'blue', posted: 'green', skipped: 'amber' } as const
 // Queued and opened tasks share one group, so a row does not jump to the top when it is opened.
@@ -102,7 +103,7 @@ export default function Queue({ projectId, go }: PageProps) {
   const clear = async (statuses: TaskStatus[], what: string) => {
     const n = count((t) => statuses.includes(t.status))
     if (!n) return
-    if (!confirm(`${what}: remove ${n} task(s) from the queue? Links already saved stay in the Link monitor.`)) return
+    if (!confirm(tr(`${what}: remove ${n} task(s) from the queue? Links already saved stay in the Link monitor.`))) return
     const removed = await run('clear', () => invoke('tasks:clear', { projectId, statuses }), (r) => `Removed ${r} task(s)`)
     if (removed !== undefined) reloadAll()
   }

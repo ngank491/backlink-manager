@@ -5,6 +5,7 @@ import type { PageProps } from '../App'
 import { invoke, localImage, useAction, useQuery } from '../lib'
 import { Badge, Button, Card, Dropdown, Empty, Field, Input, ListInput, Modal, PageHeader, Textarea } from '../components/ui'
 import FormMemoryModal from '../components/FormMemory'
+import { tr } from '../i18n'
 
 const blank: ProjectInput = {
   name: '',
@@ -45,7 +46,7 @@ export default function Projects({ refreshProjects, setProjectId, newProjectRequ
   }
 
   const remove = async (p: Project) => {
-    if (!confirm(`Delete project "${p.name}" with its content, tasks and tracked links?`)) return
+    if (!confirm(tr(`Delete project "${p.name}" with its content, tasks and tracked links?`))) return
     await run('delete', () => invoke('projects:delete', p.id), 'Project deleted')
     projects.reload()
     refreshProjects()

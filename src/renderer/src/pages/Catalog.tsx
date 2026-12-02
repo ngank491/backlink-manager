@@ -5,6 +5,7 @@ import type { PageProps } from '../App'
 import { fmtDate, invoke, useAction, useIncremental, useQuery, useToast } from '../lib'
 import { Badge, Button, Card, Dropdown, Field, Input, ListInput, Menu, Modal, PageHeader, Textarea, Toggle } from '../components/ui'
 import { AliveBadge, DrValue, LangBadge, LinkTypeBadge, PriorityScore, SiteCell, TYPE_OPTIONS, TypeBadge } from '../components/site'
+import { tr } from '../i18n'
 
 // Site visuals live in components/site.tsx; re-exported for older imports.
 export { LinkTypeBadge, TYPE_OPTIONS, typeLabel } from '../components/site'
@@ -90,7 +91,7 @@ ${r.error}` : ''}`)
   }
 
   const remove = async (s: Site) => {
-    if (!confirm(`Remove ${s.name} from the catalog?`)) return
+    if (!confirm(tr(`Remove ${s.name} from the catalog?`))) return
     await run('del', () => invoke('sites:delete', s.id))
     sites.reload()
   }

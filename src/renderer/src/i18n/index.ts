@@ -31,11 +31,64 @@ export function setLang(lang: Lang) {
 const originals = new WeakMap<Text, string>() // English text of nodes we changed
 const written = new WeakMap<Text, string>() // what we wrote, so our own change is not translated twice
 
-function lookup(dict: Record<string, string>, raw: string): string | null {
-  const key = raw.replace(/\s+/g, ' ').trim()
+// Keys with {placeholders} are patterns for text built at runtime ("Remove {name} from the catalog?").
+// A placeholder matches any text; one named msg/error/msg2... is itself translated (an error inside a sentence).
+interface Pattern {
+  re: RegExp
+  names: string[]
+  value: string
+  needle: string // longest literal part, a cheap test before the regex
+}
+const PH = /\{([A-Za-z][A-Za-z0-9_]*)\}/g
+const patternCache = new WeakMap<Record<string, string>, Pattern[]>()
+
+function patterns(dict: Record<string, string>): Pattern[] {
+  let list = patternCache.get(dict)
+  if (list) return list
+  list = []
+  for (const [key, value] of Object.entries(dict)) {
+    if (!PH.test(key)) continue
+    PH.lastIndex = 0
+    const names: string[] = []
+    const literals = key.split(PH).filter((_, i) => i % 2 === 0)
+    const body = key.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\\?\{([A-Za-z][A-Za-z0-9_]*)\\?\}/g, (_, n: string) => {
+      names.push(n)
+      return '([\\s\\S]*?)'
+    })
+    const re = new RegExp('^' + body.replace(/\s+/g, '\\s+') + '$')
+    const needle = literals.map((l) => l.trim()).sort((a, b) => b.length - a.length)[0] ?? ''
+    list.push({ re, names, value, needle: needle.split(/\s+/)[0] ?? '' })
+  }
+  // more literal text first, so a specific pattern wins over a generic "{name}: {msg}"
+  list.sort((a, b) => b.re.source.length - a.re.source.length)
+  patternCache.set(dict, list)
+  return list
+}
+
+function translateCore(dict: Record<string, string>, text: string, depth = 0): string | null {
+  const key = text.replace(/\s+/g, ' ').trim()
   if (!key) return null
   const hit = dict[key]
-  if (!hit) return null
+  if (hit) return hit
+  if (depth > 2) return null
+  const trimmed = text.trim()
+  for (const p of patterns(dict)) {
+    if (p.needle && !trimmed.includes(p.needle)) continue
+    const m = p.re.exec(trimmed)
+    if (!m) continue
+    const vals: Record<string, string> = {}
+    p.names.forEach((n, i) => {
+      const v = m[i + 1]
+      vals[n] = /^(msg|error)\d*$/.test(n) ? translateCore(dict, v, depth + 1) ?? v : v
+    })
+    return p.value.replace(PH, (whole, n: string) => (n in vals ? vals[n] : whole))
+  }
+  return null
+}
+
+function lookup(dict: Record<string, string>, raw: string): string | null {
+  const hit = translateCore(dict, raw)
+  if (hit === null) return null
   const lead = raw.match(/^\s*/)?.[0] ?? ''
   const trail = raw.match(/\s*$/)?.[0] ?? ''
   return lead + hit + trail
