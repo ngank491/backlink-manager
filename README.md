@@ -60,21 +60,19 @@ Get the installer for your system from the [latest release](https://github.com/n
 
 | System | File |
 |---|---|
-| **Windows 10/11 (64-bit)** | `Backlink-Launchpad-Setup-<version>.exe` |
-| macOS, Apple chip (M1 or later) | `Backlink-Launchpad-<version>-arm64.dmg` |
-| macOS, Intel chip | `Backlink-Launchpad-<version>-x64.dmg` |
-| Linux (64-bit) | `Backlink-Launchpad-<version>-x86_64.AppImage` |
-
-> The installer files of version 0.2.0 still carry the earlier name "Backlink-Launchpad". They will be renamed in the next release.
+| **Windows 10/11 (64-bit)** | `Backlink-Manager-Setup-<version>.exe` |
+| macOS, Apple chip (M1 or later) | `Backlink-Manager-<version>-arm64.dmg` |
+| macOS, Intel chip | `Backlink-Manager-<version>-x64.dmg` |
+| Linux (64-bit) | `Backlink-Manager-<version>-x86_64.AppImage` |
 
 **Windows**
 1. Run the `.exe`. The installer is not code-signed yet, so Windows SmartScreen shows a warning: click **More info**, then **Run anyway**.
 2. Choose a folder (no administrator rights needed) and click **Install**.
 3. Start the app from the Start menu. It uses Microsoft Edge, which every Windows has, or Brave or Chrome if installed.
 
-**macOS:** open the `.dmg` and drag the app to Applications. The first time, right-click the app, choose **Open**, then **Open** again. If macOS says the app is damaged, run `xattr -cr "/Applications/Backlink Launchpad.app"` once.
+**macOS:** open the `.dmg` and drag the app to Applications. The first time, right-click the app, choose **Open**, then **Open** again. If macOS says the app is damaged, run `xattr -cr "/Applications/Backlink Manager.app"` once.
 
-**Linux:** `chmod +x Backlink-Launchpad-*.AppImage`, then run it.
+**Linux:** `chmod +x Backlink-Manager-*.AppImage`, then run it.
 
 **Updates:** on Windows and Linux the app checks this repository's releases at start and every 6 hours, downloads a new version in the background and installs it when you restart. On macOS it tells you a new version is out and opens the download page.
 

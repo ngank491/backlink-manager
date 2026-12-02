@@ -1,5 +1,5 @@
 appId: com.wriai.backlinklaunchpad
-productName: Backlink Launchpad
+productName: Backlink Manager
 copyright: Copyright © 2026 Wriai
 directories:
   output: release
@@ -32,12 +32,12 @@ win:
   target:
     - target: nsis
       arch: [x64]
-  artifactName: Backlink-Launchpad-Setup-${version}.${ext}
+  artifactName: Backlink-Manager-Setup-${version}.${ext}
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
   perMachine: false
-  shortcutName: Backlink Launchpad
+  shortcutName: Backlink Manager
 
 mac:
   category: public.app-category.productivity
@@ -47,11 +47,11 @@ mac:
     # The zip is what produces latest-mac.yml, so the Mac app can see that a new version exists.
     - target: zip
       arch: [arm64, x64]
-  artifactName: Backlink-Launchpad-${version}-${arch}.${ext}
+  artifactName: Backlink-Manager-${version}-${arch}.${ext}
 
 linux:
   category: Office
   target:
     - target: AppImage
       arch: [x64]
-  artifactName: Backlink-Launchpad-${version}-${arch}.${ext}
+  artifactName: Backlink-Manager-${version}-${arch}.${ext}

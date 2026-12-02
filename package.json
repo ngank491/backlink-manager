@@ -1,7 +1,7 @@
 {
   "name": "backlink-launchpad",
-  "productName": "Backlink Launchpad",
-  "version": "0.2.0",
+  "productName": "Backlink Manager",
+  "version": "0.2.1",
   "license": "MIT",
   "description": "Backlink Manager: plan, write and track backlinks on 559 sites, with AI drafts (Gemini, OpenAI-compatible, Wriai) and link monitoring. You review and submit every post.",
   "private": true,

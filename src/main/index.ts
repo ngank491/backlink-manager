@@ -18,7 +18,7 @@ import { startBridge, stopBridge } from './bridge'
 //   - BB_USER_DATA=C:\some\dir    explicit override (tests)
 //   - dev (pnpm dev)              <project>\data  (gitignored: contains login cookies)
 //   - installed app               %APPDATA%\BacklinkBuilder
-app.setName('Backlink Launchpad')
+app.setName('Backlink Manager')
 const devDataDir = join(__dirname, '..', '..', 'data') // out/main -> project root
 app.setPath(
   'userData',

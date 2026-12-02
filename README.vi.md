@@ -60,21 +60,19 @@ Tải bản cài cho máy của bạn ở [bản phát hành mới nhất](https
 
 | Hệ điều hành | File |
 |---|---|
-| **Windows 10/11 (64-bit)** | `Backlink-Launchpad-Setup-<phiên bản>.exe` |
-| macOS, chip Apple (M1 trở lên) | `Backlink-Launchpad-<phiên bản>-arm64.dmg` |
-| macOS, chip Intel | `Backlink-Launchpad-<phiên bản>-x64.dmg` |
-| Linux (64-bit) | `Backlink-Launchpad-<phiên bản>-x86_64.AppImage` |
-
-> File cài của bản 0.2.0 vẫn mang tên cũ "Backlink-Launchpad". Tên file sẽ đổi ở bản phát hành sau.
+| **Windows 10/11 (64-bit)** | `Backlink-Manager-Setup-<phiên bản>.exe` |
+| macOS, chip Apple (M1 trở lên) | `Backlink-Manager-<phiên bản>-arm64.dmg` |
+| macOS, chip Intel | `Backlink-Manager-<phiên bản>-x64.dmg` |
+| Linux (64-bit) | `Backlink-Manager-<phiên bản>-x86_64.AppImage` |
 
 **Windows**
 1. Mở file `.exe`. Bản cài chưa được ký số nên Windows SmartScreen sẽ cảnh báo: bấm **More info** (Thông tin thêm), rồi **Run anyway** (Vẫn chạy).
 2. Chọn thư mục cài (không cần quyền quản trị), bấm **Install**.
 3. Mở app từ Start menu. App dùng Microsoft Edge có sẵn trên mọi máy Windows, hoặc Brave, Chrome nếu đã cài.
 
-**macOS:** mở file `.dmg`, kéo app vào Applications. Lần đầu, chuột phải vào app, chọn **Open**, rồi **Open** lần nữa. Nếu macOS báo app bị hỏng ("damaged"), chạy `xattr -cr "/Applications/Backlink Launchpad.app"` một lần.
+**macOS:** mở file `.dmg`, kéo app vào Applications. Lần đầu, chuột phải vào app, chọn **Open**, rồi **Open** lần nữa. Nếu macOS báo app bị hỏng ("damaged"), chạy `xattr -cr "/Applications/Backlink Manager.app"` một lần.
 
-**Linux:** `chmod +x Backlink-Launchpad-*.AppImage`, rồi chạy file.
+**Linux:** `chmod +x Backlink-Manager-*.AppImage`, rồi chạy file.
 
 **Cập nhật:** trên Windows và Linux, app kiểm tra bản mới trên repo này mỗi khi mở và 6 giờ một lần, tải về chạy nền và cài khi bạn khởi động lại. Trên macOS, app báo có bản mới và mở trang tải.
 
