@@ -63,7 +63,7 @@ export function postPayload(taskId: number): PostPayload {
 
 /**
  * Open the task's submit page in a normal (not automated) browser window, for sites whose bot checks
- * (Cloudflare and the like) block the automated one. The Backlink Launchpad extension in that window fills the form.
+ * (Cloudflare and the like) block the automated one. The Backlink Manager extension in that window fills the form.
  */
 export async function openTaskManual(taskId: number): Promise<{ message: string }> {
   const p = postPayload(taskId)
@@ -75,7 +75,7 @@ export async function openTaskManual(taskId: number): Promise<{ message: string 
   // No message normally (the page and its panel speak for themselves); only Chrome without the extension needs a hint.
   const chromeSetup = browserName(getBravePath()) === 'Chrome' && !bridgeStatus().extensionSeenAt
   return {
-    message: chromeSetup ? 'Chrome needs the Backlink Launchpad extension added once: see Settings, Browser extension. Until then, paste the body from your clipboard.' : ''
+    message: chromeSetup ? 'Chrome needs the Backlink Manager extension added once: see Settings, Browser extension. Until then, paste the body from your clipboard.' : ''
   }
 }
 

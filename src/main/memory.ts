@@ -89,7 +89,7 @@ export function exportMemory(projectId: number): MemoryFile {
 export function importMemory(projectId: number, data: unknown): number {
   if (!projectRepo.get(projectId)) throw new Error('Project not found')
   const entries = (data as { entries?: FormMemoryEntry[] })?.entries
-  if (!Array.isArray(entries)) throw new Error('This is not a Backlink Launchpad form memory file')
+  if (!Array.isArray(entries)) throw new Error('This is not a Backlink Manager form memory file')
   const store = read(projectId)
   let n = 0
   for (const e of entries.slice(0, MAX_ENTRIES)) {

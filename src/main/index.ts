@@ -56,7 +56,7 @@ function createWindow() {
     minHeight: 700,
     show: false,
     backgroundColor: '#F6F8FA',
-    title: 'Backlink Launchpad',
+    title: 'Backlink Manager',
     icon: app.isPackaged ? undefined : join(__dirname, '../../build/icon.png'),
     autoHideMenuBar: true,
     webPreferences: {

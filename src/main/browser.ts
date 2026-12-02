@@ -213,7 +213,7 @@ export async function openProfileForLogin(browserPath: string, profileDir: strin
     `--user-data-dir=${profileDir}`,
     '--no-first-run',
     '--no-default-browser-check',
-    // The Backlink Launchpad extension fills forms in this window. Brave and Edge load it from the command line;
+    // The Backlink Manager extension fills forms in this window. Brave and Edge load it from the command line;
     // Chrome 137+ ignores the switch, so there it is added once by hand (Load unpacked) and stays in the profile.
     ...(ext ? [`--load-extension=${ext}`, '--disable-features=DisableLoadExtensionCommandLineSwitch'] : []),
     ...(url ? [url] : [])

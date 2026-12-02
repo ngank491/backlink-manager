@@ -1,4 +1,4 @@
-// Backlink Launchpad panel: shown on pages of sites that have an open task in the app.
+// Backlink Manager panel: shown on pages of sites that have an open task in the app.
 // Fills title, body, website URL and image fields when the user clicks Fill. Never clicks submit.
 ;(() => {
   if (window.top !== window || window.__bbLaunchpad) return
@@ -13,7 +13,7 @@
           const res = r || { ok: false, error: chrome.runtime.lastError?.message || 'No reply' }
           // An older copy of the extension is still running in this window (it does not know the newer requests).
           if (!res.ok && /unknown message|context invalidated|receiving end does not exist/i.test(res.error || '')) {
-            res.error = 'Backlink Launchpad was updated. Close this browser window, then click Open in the app again.'
+            res.error = 'Backlink Manager was updated. Close this browser window, then click Open in the app again.'
           }
           resolve(res)
         })
@@ -603,7 +603,7 @@
     }
     const icon = chrome.runtime.getURL('icon-48.png')
     if (minimized) {
-      ui.innerHTML = `<style>${CSS}</style><button class="mini" title="Backlink Launchpad"><img src="${icon}" alt=""></button>`
+      ui.innerHTML = `<style>${CSS}</style><button class="mini" title="Backlink Manager"><img src="${icon}" alt=""></button>`
       ui.querySelector('.mini').onclick = () => render(false)
       return
     }
@@ -624,7 +624,7 @@
       : ''
     ui.innerHTML = `<style>${CSS}</style>
       <div class="box">
-        <div class="head"><img src="${icon}" alt=""><b>Backlink Launchpad</b><button class="x" data-a="min" title="Minimize">–</button></div>
+        <div class="head"><img src="${icon}" alt=""><b>Backlink Manager</b><button class="x" data-a="min" title="Minimize">–</button></div>
         <div class="body">
           ${info}
           <button class="b primary" data-a="fill">Fill the form</button>

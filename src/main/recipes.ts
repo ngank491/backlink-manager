@@ -85,7 +85,7 @@ export function exportRecipes(): RecipeFile {
 /** Merge recipes from a file (a teammate's export or catalog/forms.json). Returns what was added. */
 export function importRecipes(data: unknown): { sites: number; fields: number } {
   const sites = (data as { sites?: Record<string, Recipe> })?.sites
-  if (!sites || typeof sites !== 'object') throw new Error('This is not a Backlink Launchpad form recipes file')
+  if (!sites || typeof sites !== 'object') throw new Error('This is not a Backlink Manager form recipes file')
   let siteCount = 0
   let fieldCount = 0
   for (const [host, recipe] of Object.entries(sites)) {

@@ -17,7 +17,7 @@ const paths: Record<string, string> = {
 export const app = {
   isPackaged: false,
   setName: (_: string) => undefined,
-  getName: () => 'Backlink Launchpad',
+  getName: () => 'Backlink Manager',
   getVersion: () => process.env['BB_VERSION'] || '0.0.0-web',
   getAppPath: () => process.cwd(),
   whenReady: () => Promise.resolve(),

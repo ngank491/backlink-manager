@@ -30,11 +30,11 @@ export function showWindow(win: BrowserWindow | null) {
 export function createTray(opts: { getWindow: () => BrowserWindow | null; onCheckUpdates: () => void }) {
   if (tray) return tray
   tray = new Tray(trayIcon())
-  tray.setToolTip('Backlink Launchpad')
+  tray.setToolTip('Backlink Manager')
   const open = () => showWindow(opts.getWindow())
   tray.setContextMenu(
     Menu.buildFromTemplate([
-      { label: 'Open Backlink Launchpad', click: open },
+      { label: 'Open Backlink Manager', click: open },
       { label: 'Check for updates', click: opts.onCheckUpdates },
       { type: 'separator' },
       { label: 'Quit', click: () => app.quit() }
@@ -52,7 +52,7 @@ export function notifyHiddenOnce() {
   if (process.platform === 'win32') {
     tray.displayBalloon({
       iconType: 'info',
-      title: 'Backlink Launchpad is still running',
+      title: 'Backlink Manager is still running',
       content: 'It keeps checking your links in the background. Right-click the tray icon and choose Quit to exit.'
     })
   }

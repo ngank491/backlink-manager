@@ -1,4 +1,4 @@
-// Backlink Launchpad, web version: the same main-process code (src/main) served over HTTP to a browser.
+// Backlink Manager, web version: the same main-process code (src/main) served over HTTP to a browser.
 // - POST /api/invoke/<channel>  {args: [...]}  -> {ok, data|error}   (same handlers as the Electron IPC)
 // - GET  /api/events                          -> Server-Sent Events  (same events as 'bb:event')
 // - POST /api/upload?name=<file>              -> saves an image into <data>/uploads, returns its path
@@ -232,4 +232,4 @@ createServer((req, res) => {
     if (!res.headersSent) send(res, 500, { error: 'server error' })
     else res.end()
   })
-}).listen(PORT, HOST, () => console.log(`[web] Backlink Launchpad on http://${HOST}:${PORT}`))
+}).listen(PORT, HOST, () => console.log(`[web] Backlink Manager on http://${HOST}:${PORT}`))

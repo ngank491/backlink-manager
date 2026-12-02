@@ -113,7 +113,7 @@ export default function Queue({ projectId, go }: PageProps) {
     (s) => s.status === 'active' && !queuedSiteIds.has(s.id) && (langFilter === 'all' || s.language === (langFilter === 'project' ? project.language : langFilter))
   )
 
-  // Opens the submit page in a normal browser window; the Backlink Launchpad extension fills it.
+  // Opens the submit page in a normal browser window; the Backlink Manager extension fills it.
   // No loading state: opening takes a moment and a dimmed button only flickers. A second click is ignored instead.
   const open = async (t: Task) => {
     if (opening.current.has(t.id)) return

@@ -1,4 +1,4 @@
-// Backlink Launchpad mark: two chain links launching up-right, Wriai green accent. Source: resources/logo.svg
+// Backlink Manager mark: two chain links launching up-right, Wriai green accent. Source: resources/logo.svg
 export function LogoMark({ className = 'size-8' }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
@@ -13,5 +13,5 @@ export function LogoMark({ className = 'size-8' }: { className?: string }) {
   )
 }
 
-export const APP_NAME = 'Backlink Launchpad'
-export const APP_BY = 'by Wriai'
+export const APP_NAME = 'Backlink Manager'
+export const APP_BY = 'Open source'

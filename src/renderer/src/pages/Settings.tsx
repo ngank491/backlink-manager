@@ -148,7 +148,7 @@ export default function SettingsPage(_: PageProps) {
   )
 }
 
-/** Status of the Backlink Launchpad browser extension, and how to add it where it cannot be loaded automatically (Chrome). */
+/** Status of the Backlink Manager browser extension, and how to add it where it cannot be loaded automatically (Chrome). */
 function ExtensionCard({ browserName }: { browserName: string }) {
   const status = useQuery('bridge:status')
   const recipes = useQuery('recipes:stats')
@@ -174,7 +174,7 @@ function ExtensionCard({ browserName }: { browserName: string }) {
         </div>
       </div>
       <p className="text-sm text-gray-500">
-        Open in Publish opens the submit page in a normal browser window, so bot checks such as Cloudflare pass. The Backlink Launchpad panel on the
+        Open in Publish opens the submit page in a normal browser window, so bot checks such as Cloudflare pass. The Backlink Manager panel on the
         page fills the form, remembers what you type for the next sites, and saves the live post URL. You still review and submit yourself.
       </p>
       {connected && <p className="mt-2 text-xs text-gray-400">Last seen {new Date(st!.extensionSeenAt!).toLocaleString()}.</p>}

@@ -1,11 +1,11 @@
-// Talks to the Backlink Launchpad app on 127.0.0.1. The port and token come from config.json, which the app
+// Talks to the Backlink Manager app on 127.0.0.1. The port and token come from config.json, which the app
 // writes when it copies this extension into its data folder. Content scripts cannot reach the app themselves.
 
 // Stamped by the app when it installs the extension. The page script sends its own stamp: if they differ, this
 // service worker is an older copy still running after an update. It must not call chrome.runtime.reload(): that
 // removes an extension loaded from the command line. The app restarts the browser on the next Open instead.
 const BUILD = '__BB_BUILD__'
-const UPDATED = 'Backlink Launchpad was updated. Close this browser window, then click Open in the app again.'
+const UPDATED = 'Backlink Manager was updated. Close this browser window, then click Open in the app again.'
 
 let configPromise = null
 function config() {
@@ -19,7 +19,7 @@ function config() {
 
 async function call(path, init = {}) {
   const cfg = await config()
-  if (!cfg || !cfg.port) throw new Error('This copy of the extension was not set up by the Backlink Launchpad app.')
+  if (!cfg || !cfg.port) throw new Error('This copy of the extension was not set up by the Backlink Manager app.')
   let res
   try {
     res = await fetch(`http://127.0.0.1:${cfg.port}${path}`, {
@@ -28,7 +28,7 @@ async function call(path, init = {}) {
       headers: { 'x-bb-token': cfg.token, 'x-bb-build': BUILD, ...(init.body ? { 'content-type': 'application/json' } : {}), ...(init.headers || {}) }
     })
   } catch {
-    throw new Error('Backlink Launchpad is not running. Open the app and try again.')
+    throw new Error('Backlink Manager is not running. Open the app and try again.')
   }
   return res
 }
